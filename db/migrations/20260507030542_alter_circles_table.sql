@@ -1,0 +1,49 @@
+-- +goose Up
+ALTER TABLE circles
+DROP CONSTRAINT circles_pkey;
+
+ALTER TABLE circles
+DROP COLUMN id;
+
+ALTER TABLE circles
+ADD COLUMN id UUID PRIMARY KEY DEFAULT gen_random_uuid();
+
+ALTER TABLE circles
+RENAME COLUMN title TO name;
+
+ALTER TABLE circles
+DROP COLUMN about;
+
+ALTER TABLE circles
+ADD COLUMN created_by TEXT NOT NULL DEFAULT 'dev-user-1';
+
+ALTER TABLE circles
+ALTER COLUMN created_at SET DEFAULT NOW();
+
+ALTER TABLE circles
+ALTER COLUMN created_at SET NOT NULL;
+
+-- +goose Down
+ALTER TABLE circles
+DROP CONSTRAINT circles_pkey;
+
+ALTER TABLE circles
+DROP COLUMN id;
+
+ALTER TABLE circles
+ADD COLUMN id SERIAL PRIMARY KEY;
+
+ALTER TABLE circles
+RENAME COLUMN name TO title;
+
+ALTER TABLE circles
+ADD COLUMN about TEXT NOT NULL DEFAULT '';
+
+ALTER TABLE circles
+DROP COLUMN created_by;
+
+ALTER TABLE circles
+ALTER COLUMN created_at SET DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE circles
+ALTER COLUMN created_at DROP NOT NULL;
